@@ -1,0 +1,19 @@
+.DS_Store
+*.tmp
+~$*.xlsx
+
+# Keep only the reproducible JV builder from local build artifacts.
+.artifact_build/*
+!.artifact_build/build_jv_architecture.py
+
+# Keep only the completed workbook required by this project.
+outputs/*
+!outputs/jv_waterfall_model/
+outputs/jv_waterfall_model/*
+!outputs/jv_waterfall_model/CRE_Acquisition_JV_Waterfall_Model.xlsx
+
+# Other projects in the shared local workspace.
+/CRE_Acquisition_Model/
+/Development_Model/
+/Property_Prices_Urban_Economics/
+/residential-development-model/
