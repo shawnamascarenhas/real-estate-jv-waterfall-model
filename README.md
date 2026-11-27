@@ -6,7 +6,7 @@ An integrated commercial real estate acquisition and joint-venture distribution 
 
 The completed workbook is available at:
 
-`outputs/jv_waterfall_model/CRE_Acquisition_JV_Waterfall_Model.xlsx`
+[Download the completed JV waterfall workbook](outputs/jv_waterfall_model/CRE_Acquisition_JV_Waterfall_Model.xlsx)
 
 The source acquisition workbook is retained at:
 
@@ -49,6 +49,7 @@ python3 .artifact_build/build_jv_architecture.py
 ```
 
 The builder reads the source acquisition workbook and writes the completed model to `outputs/jv_waterfall_model/`.
+Repeated builds from unchanged inputs are byte-reproducible.
 
 ## Validation status
 

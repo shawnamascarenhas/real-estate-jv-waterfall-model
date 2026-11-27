@@ -1,6 +1,6 @@
 from copy import deepcopy
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from xml.etree import ElementTree as ET
 
 
@@ -1241,7 +1241,10 @@ def main() -> None:
 
     with ZipFile(OUTPUT, "w", compression=ZIP_DEFLATED) as output_zip:
         for name, payload in files.items():
-            output_zip.writestr(name, payload)
+            info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            output_zip.writestr(info, payload)
 
     print(OUTPUT)
 
